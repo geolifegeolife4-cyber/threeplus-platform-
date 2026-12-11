@@ -1,0 +1,93 @@
+
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>THREE PLUS</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f1f3f8;font-family:Arial,sans-serif;color:#172033}
+header{background:#fff;padding:15px;display:flex;justify-content:space-between;align-items:center;box-shadow:0 2px 8px #ddd;position:sticky;top:0}
+.logo{font-size:25px;font-weight:bold;color:#315de8}
+.logo span{color:#ed3b79}
+button{border:0;border-radius:10px;padding:11px 15px;background:#315de8;color:white;font-weight:bold}
+main{max-width:650px;margin:18px auto;padding:10px}
+.welcome,.post,.create{background:white;border-radius:16px;padding:17px;margin-bottom:15px;box-shadow:0 2px 9px #e0e3eb}
+.welcome{background:linear-gradient(120deg,#263f9e,#7b42d8);color:white}
+.welcome h2{margin-top:0}
+.tabs{display:flex;gap:8px;overflow:auto;margin:15px 0}
+.tabs button{white-space:nowrap;background:#e5eaff;color:#315de8}
+.tabs button.active{background:#315de8;color:white}
+textarea{width:100%;border:1px solid #ddd;border-radius:10px;padding:12px;resize:vertical}
+.posthead{display:flex;justify-content:space-between;align-items:center}
+.avatar{background:#e6eaff;color:#315de8;padding:10px;border-radius:50%;font-weight:bold}
+.media{background:linear-gradient(135deg,#dce5ff,#f5dfff);height:180px;border-radius:12px;display:grid;place-items:center;font-size:48px;margin-top:12px}
+.actions{display:flex;gap:10px;margin-top:12px}
+.actions button{background:#f0f2fa;color:#334}
+footer{text-align:center;padding:22px;color:#68738b;font-size:13px}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">THREE <span>PLUS</span></div>
+<button onclick="alert('स्वागत है!')">लॉगिन</button>
+</header>
+<main>
+<section class="welcome">
+<h2>आपकी दुनिया, आपका प्लेटफॉर्म!</h2>
+<p>वीडियो देखें, फोटो साझा करें और दोस्तों से जुड़ें।</p>
+<button onclick="document.getElementById('postbox').focus()">पोस्ट बनाएँ</button>
+</section>
+<div class="tabs">
+<button class="active" onclick="showTab(this,'सभी पोस्ट')">होम</button>
+<button onclick="showTab(this,'वीडियो')">वीडियो</button>
+<button onclick="showTab(this,'फोटो')">फोटो</button>
+<button onclick="showTab(this,'दोस्त')">दोस्त</button>
+<button onclick="showTab(this,'प्रोफाइल')">प्रोफाइल</button>
+</div>
+<section class="create">
+<h3>अपनी बात साझा करें</h3>
+<textarea id="postbox" rows="3" placeholder="आपके मन में क्या है?"></textarea>
+<br><br>
+<button onclick="addPost()">पोस्ट करें</button>
+</section>
+<h3 id="feedtitle">आपकी फीड</h3>
+<div id="feed">
+<article class="post">
+<div class="posthead"><strong><span class="avatar">TP</span> THREE PLUS</strong><small>अभी</small></div>
+<div class="media">▶️</div>
+<p>THREE PLUS में आपका स्वागत है!</p>
+<div class="actions">
+<button onclick="like(this)">❤️ पसंद करें</button>
+<button onclick="alert('शेयर सुविधा आगे जोड़ी जाएगी।')">↗ साझा करें</button>
+</div>
+</article>
+</div>
+</main>
+<footer>THREE PLUS © 2026 | आपकी दुनिया, आपका प्लेटफॉर्म</footer>
+<script>
+function like(btn){
+btn.textContent=btn.textContent.includes('पसंद करें')?'❤️ पसंद किया':'❤️ पसंद करें';
+}
+function addPost(){
+let box=document.getElementById('postbox');
+if(!box.value.trim()){alert('पहले कुछ लिखिए।');return;}
+let p=document.createElement('article');
+p.className='post';
+let text=document.createElement('p');
+text.textContent=box.value;
+let head=document.createElement('strong');
+head.textContent='आपकी पोस्ट';
+p.append(head,text);
+document.getElementById('feed').prepend(p);
+box.value='';
+}
+function showTab(btn,name){
+document.querySelectorAll('.tabs button').forEach(b=>b.classList.remove('active'));
+btn.classList.add('active');
+document.getElementById('feedtitle').textContent=name;
+}
+</script>
+</body>
+</html>
